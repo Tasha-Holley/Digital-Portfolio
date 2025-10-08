@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" type="text/css" href="/static/product.css">
+</head>
+<body>
+    <a href="/" class="back-button"><img src="/static/images/back.svg" alt="Back" class="back-icon"></a>
+    <div class="product-container">
+      <div class="product-info">
+        <div class="image-container">
+          <img src="/static{{ image_url }}" alt="Product Image" onclick="openImageModal()">
+          {% if time_until_expiration == "0 days" %}
+          <div class="expiration-warning">
+            Warning: This product has expired. Please consider disposing of it.
+          </div>
+          {% endif %}
+        </div>
+        <div class="text-container">
+          <h1 onclick="openEditModal()">{{ product_name }}</h1>
+          <div class="info-container">
+            <div class="info-section">
+              <h3>Description:</h3>
+              <p class="description">{{ description }}</p>
+            </div>
+            <div class="info-section">
+              <h3>Notes:</h3>
+              <p class="notes">{{ notes }}</p>
+            </div>
+          </div>
+          <div class="expiration-info" id="expiration-info">
+              {% if selected_storage_option %}
+                  <h3>Selected Storage Option:</h3>
+                  <p>Condition: {{ selected_storage_option.condition }}</p>
+                  <p>Expires in: {{ selected_storage_option.days }} days ({{ selected_storage_option.date }})</p>
+              {% else %}
+                  <p>No storage option selected yet.</p>
+              {% endif %}
+              <div class="timeline-container">
+                  <div class="timeline" id="timeline">
+                      <div class="timeline-optimal"></div>
+                      <div class="timeline-suboptimal"></div>
+                      <div class="hover-date"></div>
+                  </div>
+                  <div class="timeline-dates">
+                      <span class="start-date"></span>
+                      <span class="expiration-date">{{ expiration_date }}</span>
+                      <span class="end-date"></span>
+                  </div>
+              </div>
+          </div>
+      </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Edit Product Details</h2>
+            <form method="POST" action="/update_product/{{ upc_code }}">
+                <div class="form-group">
+                    <label for="product_name">Product Name:</label>
+                    <input type="text" id="product_name" name="product_name" value="{{ product_name }}">
+                </div>
+               <div class="form-group">
+                    <label for="notes">Notes:</label>
+                    <textarea id="notes" name="notes">{{ notes }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label for="new_date">Expiration Date:</label>
+                    <input type="date" id="new_date" name="new_date" value="{{ expiration_date }}">
+                    <label for="storage_option">Storage Option:</label>
+                    <select id="storage_option" name="storage_option">
+                        <option value="">Select Option</option>
+                        {% for option in storage_options %}
+                            <option value="{{ option.condition }}" {% if option.condition == storage_option %}selected{% endif %}>If {{ option.condition }}: Expires in {{ option.days }} days ({{ option.date }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category" name="category">
+                        <option value="Seasoning">Seasoning</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Meat">Meat</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button type="submit" id="saveButton">Save Changes</button>
+                    <button type="button" id="resetButton" onclick="resetForm()">Reset</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Form functionality
+        function resetForm() {
+            document.getElementById('product_name').value = "{{ product_name }}";
+            document.getElementById('description').value = "{{ description }}";
+            document.getElementById('new_date').value = "";
+            document.getElementById('storage_option').value = "{{ storage_option if storage_option else '' }}";
+            document.getElementById('category').value = "{{ category if category else 'Other' }}";
+        }
+        
+        // Update the expiration date when storage option changes
+        document.getElementById('storage_option').addEventListener('change', function() {
+            const storageOption = this.value;
+            if (storageOption) {
+                // Find the selected option's expiration data
+                {% for option in storage_options %}
+                if (storageOption === "{{ option.condition }}") {
+                    // Update the timeline graphic with the new expiration date
+                    const newExpDate = new Date("{{ option.date }}");
+                    updateTimelineWithDate(newExpDate);
+                    
+                    // Clear the manual date input since we're using a storage option
+                    document.getElementById('new_date').value = "";
+                }
+                {% endfor %}
+            }
+        });
+        
+        // Update the expiration date when manual date changes
+        document.getElementById('new_date').addEventListener('change', function() {
+            const newDate = this.value;
+            if (newDate) {
+                // Clear the storage option since we're using a manual date
+                document.getElementById('storage_option').value = "";
+                
+                // Update the timeline with the new date
+                const newExpDate = new Date(newDate);
+                updateTimelineWithDate(newExpDate);
+            }
+        });
+        
+        // Function to update timeline with a new date
+        function updateTimelineWithDate(expDate) {
+            if (expDate && !isNaN(expDate.getTime())) {
+                const timeline = document.querySelector('.timeline');
+                const optimal = document.querySelector('.timeline-optimal');
+                const suboptimal = document.querySelector('.timeline-suboptimal');
+                const today = new Date();
+                
+                // Clear existing elements
+                const existingPoint = document.querySelector('.timeline-point');
+                if (existingPoint) existingPoint.remove();
+                
+                const existingLabel = document.querySelector('.timeline-label');
+                if (existingLabel) existingLabel.remove();
+                
+                // Update display dates
+                document.querySelector('.start-date').textContent = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                document.querySelector('.expiration-date').textContent = expDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                
+                // Calculate days and widths
+                const optimalDays = Math.floor((expDate - today) / (1000 * 60 * 60 * 24));
+                const suboptimalDays = Math.floor(optimalDays * 0.3);
+                const endDate = new Date(expDate.getTime() + (suboptimalDays * 24 * 60 * 60 * 1000));
+                
+                document.querySelector('.end-date').textContent = endDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                
+                const totalDays = Math.floor((endDate - today) / (1000 * 60 * 60 * 24)) * 1.2; // Extended by 20%
+                const optimalWidth = (optimalDays / totalDays * 100);
+                const suboptimalWidth = (suboptimalDays / totalDays * 100);
+                
+                // Create point for optimal end
+                const point = document.createElement('div');
+                point.className = 'timeline-point';
+                point.style.left = optimalWidth + '%';
+                
+                const label = document.createElement('div');
+                label.className = 'timeline-label';
+                
+                const daysUntilExpiration = Math.floor((expDate - today) / (1000 * 60 * 60 * 24));
+                if (daysUntilExpiration <= 0) {
+                    point.style.backgroundColor = '#ff4444';
+                    label.style.color = '#ff4444';
+                    label.textContent = `Expired ${Math.abs(daysUntilExpiration)} days ago`;
+                } else {
+                    label.textContent = 'Best by';
+                }
+                
+                label.style.left = optimalWidth + '%';
+                timeline.appendChild(point);
+                timeline.appendChild(label);
+                
+                // Animate the lines
+                optimal.style.width = optimalWidth + '%';
+                suboptimal.style.left = optimalWidth + '%';
+                suboptimal.style.width = suboptimalWidth + '%';
+                
+                console.log("Timeline updated with new expiration date:", expDate.toLocaleDateString());
+            }
+        }
+        
+        // Update countdown timer
+        function updateCountdown() {
+            const expDate = '{{ expiration_date }}' !== 'Unknown' ? new Date('{{ expiration_date }}') : null;
+            if (expDate && !isNaN(expDate.getTime())) {
+                const now = new Date();
+                const diff = expDate - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const countdownEl = document.getElementById('countdown');
+
+                if (days <= 0) {
+                    countdownEl.textContent = `Expired ${Math.abs(days)} days ago`;
+                    countdownEl.style.color = '#ff4444';
+                } else {
+                    countdownEl.textContent = `${days} days`;
+                }
+            }
+        }
+
+        // Update countdown every minute
+        setInterval(updateCountdown, 60000);
+        updateCountdown();
+
+        // Calculate and display timeline dates
+        function updateTimeline() {
+            const timeline = document.querySelector('.timeline');
+            const optimal = document.querySelector('.timeline-optimal');
+            const suboptimal = document.querySelector('.timeline-suboptimal');
+
+            // Remove existing point if any
+            const existingPoint = document.querySelector('.timeline-point');
+            if (existingPoint) existingPoint.remove();
+
+            const today = new Date();
+            const startDate = today.toISOString().split('T')[0];
+            const expDate = '{{ expiration_date }}' !== 'Unknown' ? new Date('{{ expiration_date }}') : null;
+
+            document.querySelector('.start-date').textContent = today.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+            if (!expDate || isNaN(expDate.getTime())) {
+                document.querySelector('.expiration-date').textContent = '???';
+                document.querySelector('.end-date').textContent = '???';
+                optimal.style.width = '0';
+                suboptimal.style.width = '0';
+            } else {
+                const optimalDays = Math.floor((expDate - today) / (1000 * 60 * 60 * 24));
+                const suboptimalDays = Math.floor(optimalDays * 0.3);
+                const endDate = new Date(expDate.getTime() + (suboptimalDays * 24 * 60 * 60 * 1000));
+
+                document.querySelector('.expiration-date').textContent = expDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                document.querySelector('.end-date').textContent = endDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+                const totalDays = Math.floor((endDate - today) / (1000 * 60 * 60 * 24)) * 1.2; // Extended by 20%
+                const optimalWidth = (optimalDays / totalDays * 100);
+                const suboptimalWidth = (suboptimalDays / totalDays * 100);
+
+                // Create point for optimal end
+                const point = document.createElement('div');
+                point.className = 'timeline-point';
+                point.style.left = optimalWidth + '%';
+                const label = document.createElement('div');
+                label.className = 'timeline-label';
+
+                const daysUntilExpiration = Math.floor((expDate - today) / (1000 * 60 * 60 * 24));
+                if (daysUntilExpiration <= 0) {
+                    point.style.backgroundColor = '#ff4444';
+                    label.style.color = '#ff4444';
+                    label.textContent = `Expired ${Math.abs(daysUntilExpiration)} days ago`;
+                } else {
+                    label.textContent = 'Best by';
+                }
+
+                label.style.left = optimalWidth + '%';
+                timeline.appendChild(point);
+                timeline.appendChild(label);
+
+                // Animate the lines
+                setTimeout(() => {
+                    optimal.style.width = optimalWidth + '%';
+                    setTimeout(() => {
+                        suboptimal.style.left = optimalWidth + '%';
+                        suboptimal.style.width = suboptimalWidth + '%';
+                    }, 1000);
+                }, 500);
+            }
+        }
+
+        // Call on page load
+        window.addEventListener('load', function() {
+            // Use existing expiration date if available
+            const expDate = '{{ expiration_date }}' !== 'Unknown' ? new Date('{{ expiration_date }}') : null;
+            if (expDate && !isNaN(expDate.getTime())) {
+                updateTimelineWithDate(expDate);
+            } else {
+                updateTimeline();
+            }
+        });
+
+        function openEditModal() {
+            document.getElementById('editModal').style.display = 'block';
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('editModal')) {
+                closeEditModal();
+            }
+        }
+
+        // Timeline hover functionality
+        const timeline = document.getElementById('timeline');
+        const hoverDate = document.querySelector('.hover-date');
+
+        // Create cursor dot
+        const cursorDot = document.createElement('div');
+        cursorDot.className = 'cursor-dot';
+        timeline.appendChild(cursorDot);
+
+        timeline.addEventListener('mousemove', function(e) {
+            const rect = timeline.getBoundingClientRect();
+            const percentage = (e.clientX - rect.left) / rect.width;
+
+            // Update cursor dot position
+            cursorDot.style.left = (e.clientX - rect.left) + 'px';
+            cursorDot.style.top = '50%';
+
+            const today = new Date();
+            const expDate = '{{ expiration_date }}' !== 'Unknown' ? new Date('{{ expiration_date }}') : null;
+
+            if (expDate && !isNaN(expDate.getTime())) {
+                const totalDays = Math.floor((expDate - today) / (1000 * 60 * 60 * 24)) * 1.3;
+                const daysFromStart = Math.floor(totalDays * percentage);
+                const hoverDateValue = new Date(today.getTime() + (daysFromStart * 24 * 60 * 60 * 1000));
+
+                hoverDate.textContent = hoverDateValue.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                hoverDate.style.left = `${percentage * 100}%`;
+                hoverDate.style.display = 'block';
+            }
+        });
+
+        timeline.addEventListener('mouseleave', function() {
+            hoverDate.style.display = 'none';
+            cursorDot.style.display = 'none';
+        });
+
+        timeline.addEventListener('mouseenter', function() {
+            cursorDot.style.display = 'block';
+        });
+
+        // Touch support
+        timeline.addEventListener('touchmove', function(e) {
+            e.preventDefault();
+            const rect = timeline.getBoundingClientRect();
+            const touch = e.touches[0];
+            const percentage = (touch.clientX - rect.left) / rect.width;
+
+            cursorDot.style.left = touch.clientX - rect.left + 'px';
+            cursorDot.style.top = touch.clientY - rect.top + 'px';
+            cursorDot.style.display = 'block';
+
+            // Update hover date for touch
+            if (expDate && !isNaN(expDate.getTime())) {
+                const totalDays = Math.floor((expDate - today) / (1000 * 60 * 60 * 24)) * 1.3;
+                const daysFromStart = Math.floor(totalDays * percentage);
+                const hoverDateValue = new Date(today.getTime() + (daysFromStart * 24 * 60 * 60 * 1000));
+
+                hoverDate.textContent = hoverDateValue.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                hoverDate.style.left = `${percentage * 100}%`;
+                hoverDate.style.display = 'block';
+            }
+        });
+
+        timeline.addEventListener('touchend', function() {
+            hoverDate.style.display = 'none';
+            cursorDot.style.display = 'none';
+        });
+    // Image modal functionality
+        function openImageModal() {
+            document.getElementById('imageModal').style.display = 'block';
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        function updateImage() {
+            const imageUrl = document.getElementById('new_image_url').value;
+            const imageFile = document.getElementById('image_upload').files[0];
+
+            if (imageFile) {
+                const formData = new FormData();
+                formData.append('image', imageFile);
+
+                fetch(`/upload_image/{{ upc_code }}`, {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(() => window.location.reload());
+            } else if (imageUrl) {
+                fetch(`/update_image/{{ upc_code }}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ image_url: imageUrl })
+                })
+                .then(() => window.location.reload());
+            }
+        }
+        // Allow form to submit normally
+        document.getElementById('saveButton').addEventListener('click', function() {
+            // Form will submit naturally since we're not preventing default
+            console.log('Saving changes...');
+        });
+    </script>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeImageModal()">&times;</span>
+            <h2>Update Product Image</h2>
+            <div class="form-group">
+                <label for="new_image_url">Image URL:</label>
+                <input type="text" id="new_image_url" name="new_image_url">
+            </div>
+            <div class="form-group">
+                <label for="image_upload">Or upload an image:</label>
+                <input type="file" id="image_upload" name="image_upload" accept="image/*">
+            </div>
+            <button onclick="updateImage()">Update Image</button>
+        </div>
+    </div>
+</body>
+</html>

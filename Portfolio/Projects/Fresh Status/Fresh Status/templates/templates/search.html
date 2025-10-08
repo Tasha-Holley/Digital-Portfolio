@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+    <a href="/" class="back-button"><img src="/static/images/back.svg" alt="Back" class="back-icon"></a>
+    
+    <div class="search-container" style="margin: 20px auto; max-width: 600px;">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search products or barcodes..." value="{{ query }}">
+        <img src="/static/images/search.svg" alt="Search" class="search-icon" onclick="search()">
+    </div>
+
+    {% if products %}
+        <div class="search-results-grid">
+            {% for product in products %}
+            <div class="card">
+                <a href="/productUPC/{{ product.barcode }}">
+                    <h3>{{ product.name }}</h3>
+                    <p>Category: {{ product.category }}</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-results">
+            <h2>No Products Found</h2>
+        </div>
+    {% endif %}
+
+    <script>
+        function search() {
+            const query = document.getElementById('searchInput').value;
+            window.location.href = `/search?q=${encodeURIComponent(query)}`;
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                search();
+            }
+        });
+    </script>
+</body>
+</html>

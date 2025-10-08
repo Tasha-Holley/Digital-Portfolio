@@ -1,0 +1,294 @@
+['Aioli': 3 - 4 Days if refrigerated from the date of purchase]
+['Almond Extract': 2 Years if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+
+
+
+['Almond Milk': 7 - 10 Days if refrigerated after opening]
+
+['Amaranth': 2 Months if in the pantry from the date of purchase. 4 Months if frozen from the date of purchase]
+['Anchovies': 5 Years if in the pantry from the date of purchase. 3 - 4 Days if refrigerated after opening. 2 Months if removed from can and frozen from the date of purchase]
+
+['Apples': 3 Weeks if in the pantry from the date of purchase. 4 - 6 Weeks if refrigerated from the date of purchase. 8 Months
+if frozen from the date of purchase.]
+['Apple Cider': 2 - 3 Days if in the pantry from the date of purchase. 2 - 3 Weeks if refrigerated from the date of purchase. Indefinitely if frozen from the date of purchase]
+['Apple Cider Vinegar': Indefinitely if in the pantry from the date of purchase]
+['Apple Juice' 6 Days if refrigerated from the date of purchase. 12 Months if frozen from the date of purchase]
+
+
+
+
+['Bacon Grease': 6 Months if refrigerated from the date of purchase. 12 Months if frozen from the date of purchase]
+['Bagel': '3 Months if frozen from the date of purchase]
+['Bagel - fresh baked': 1 - 2 Days if in the pantry from the date of purchase. 3 Months if frozen from the date of purchase]
+
+['Baking Powder': 6 - 18 Months if in the pantry from the date of purchase. 3 - 6 Months if pantry stored after opening]
+['Baking Soda': 2 - 3 Years if in the pantry from the date of purchase. 6 Months if pantry stored after opening]
+['Balsamic Vinegar': 3 - 5 Years if in the pantry from the date of purchase. 18 Months if refrigerated after opening]
+['Barbecue Sauce': 1 Year if in the pantry from the date of purchase. 4 Months if refrigerated after opening]
+['Barley': 3 Months if in the pantry from the date of purchase. 6 Months if frozen from the date of purchase]
+
+['Broth': 7 Days if refrigerated from the date of purchase. 3 - 4 Days if refrigerated after opening. 2 - 3 Months if frozen from the date of purchase]
+['Biscuit Mix': 9 Months if in the pantry from the date of purchase]
+['Biscuits - refrigerated': Package use-by date if refrigerated from the date of purchase]
+['Black Bean Sauce': 18 - 24 Months if in the pantry from the date of purchase. 3 - 6 Months if refrigerated after opening]
+
+
+['Bread': 14 - 18 Days if in the pantry from the date of purchase. 2 - 3 Weeks if refrigerated after opening. 3 - 5 Months if frozen from the date of purchase]
+
+['Bread Mix': 12 - 18 Months if in the pantry from the date of purchase]
+['Brownie Mix': 12 - 18 Months if in the pantry from the date of purchase]
+
+
+
+
+['Buckwheat': 1 Month if in the pantry from the date of purchase. 2 Months if frozen from the date of purchase]
+
+
+['Butter': 1 - 2 Months if refrigerated from the date of purchase. 6 - 9 Months if frozen from the date of purchase]
+['Butter Flavor': 2 Years if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+
+['Buttermilk': 1 - 2 Weeks if refrigerated from the date of purchase. 3 Months if frozen from the date of purchase]
+
+
+['Cakes': 3 - 7 Days if in the pantry from the date of purchase. 7 - 10 Days if refrigerated after opening. 6 Months if frozen from the date of purchase]
+
+['Cake Mix': 12 - 18 Months if in the pantry from the date of purchase]
+['Carrot Juice': 6 Days if refrigerated from the date of purchase. 12 Months if frozen from the date of purchase]
+
+['Cereal Dry Mixes': 1 Month if pantry stored after opening]
+
+['Cheesecake': 5 - 7 Days if refrigerated after opening. 3 - 6 Months if frozen from the date of purchase]
+['Cheese Curds - fresh': 2 Weeks if refrigerated from the date of purchase. 4 Months if frozen from the date of purchase]
+['Cheese': 6 Months if refrigerated from the date of purchase. 3 - 4 Weeks if refrigerated after opening. 6 Months if frozen from the date of purchase]
+['Cheese parmesian - shredded or grated': 12 Months if refrigerated from the date of purchase]
+['Cheese - shredded': 1 Month if refrigerated from the date of purchase. 3 - 4 Months if frozen from the date of purchase]
+['Cheese - slices': 3 - 4 Weeks if refrigerated from the date of purchase]
+['Cheese - soft': 1 - 2 Weeks if refrigerated from the date of purchase. 6 Months if frozen from the date of purchase]
+['Cherries - not from site change': 2 - 14 weeks if refrigerated from date of purchase.]
+['Chiffon Pies': 1 - 2 Days if refrigerated after opening]
+['Chili Powder': 2 Years if in the pantry from the date of purchase. 2 Years if pantry stored after opening]
+['Chili Sauce': 1 Year if in the pantry from the date of purchase. 6 Months if refrigerated after opening]
+
+['Chocolate - unsweet': 1 - 2 Years if in the pantry from the date of purchase. 1 Year if pantry stored after opening]
+['Chutney': 1 Year if in the pantry from the date of purchase. 1 - 2 Months if refrigerated after opening]
+
+['Cinnamon Extract': 2 Years if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+['Cinnamon Rolls - baked': 1 - 3 Days if in the pantry from the date of purchase. 3 Months if frozen from the date of purchase]
+['Cinnamon Rolls - unbaked': Package use-by date if refrigerated from the date of purchase]
+['Cocktail Sauce': 1 Year if in the pantry from the date of purchase. 6 Months if refrigerated after opening]
+
+['Cocoa': Indefinitely if in the pantry from the date of purchase. 1 Year if pantry stored after opening]
+['Cocoa Mixes': Indefinitely if in the pantry from the date of purchase. 1 Year if pantry stored after opening]
+
+['Coconut Flavor': 2 Years if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+['Coconut Flour': 9 - 12 Months if refrigerated from the date of purchase. 9 - 12 Months if frozen from the date of purchase]
+
+
+
+
+['Coconut Milk': 7 - 10 Days if refrigerated after opening]
+['Coconut Water': 12 Months if in the pantry from the date of purchase. 1 - 2 Days if refrigerated after opening]
+['Coffee Creamer - liquid': 3 Weeks if refrigerated from the date of purchase]
+['Coffee Creamer - powdered': 2 Years if in the pantry from the date of purchase. 2 - 3 Months if pantry stored after opening]
+['Coffee - ground': 2 Years if in the pantry from the date of purchase. 2 Weeks if pantry stored after opening. 1 Month if refrigerated after opening. 6 - 12 Months if frozen from the date of purchase]
+['Coffee - instant': 1 Year if in the pantry from the date of purchase. 2 - 3 Months]
+['Coffee - whole beans': 3 - 5 Months if in the pantry from the date of purchase. 3 - 5 Months if pantry stored after opening. 3 - 4 Months if refrigerated after opening]
+['Consomme': 7 Days if refrigerated from the date of purchase. 3 - 4 Days
+if refrigerated after opening. 2 - 3 Months. if frozen from the date of purchase
+['Cookie Dough': Package use-by date if refrigerated from the date of purchase. 2 Months if frozen from the date of purchase]
+['Cookies - crispy': 4 - 6 Months if in the pantry from the date of purchase. 8 - 12 Months if frozen from the date of purchase]
+['Cookies - soft': 2 - 3 Months if in the pantry from the date of purchase. 8 - 12 Months if frozen from the date of purchase]
+['Cooking Wine': Package use-by date if in the pantry from the date of purchase]
+
+['Cornmeal - blue': 1 Month if in the pantry from the date of purchase. 2 - 4 Months if refrigerated after opening]
+['Cornmeal - degerminated': 6 - 12 Months if in the pantry from the date of purchase. 2 Years if pantry stored after opening. 1 Year if refrigerated after opening]
+['Cornmeal - regular': 6 - 12 Months if in the pantry from the date of purchase. 2 Years if pantry stored after opening. 1 Year if refrigerated after opening]
+['Cornmeal - stone ground': 1 Month if in the pantry from the date of purchase. 2 - 4 Months if refrigerated after opening]
+['Cornstarch': 18 - 24 Months if in the pantry from the date of purchase. 18 Months if pantry stored after opening]
+
+['Cottage Cheese': 2 Weeks if refrigerated from the date of purchase. 1 Week if refrigerated after opening]
+['Cranberry Sauce': 2 Years if in the pantry from the date of purchase. 1 - 2 Weeks if refrigerated after opening]
+['Cream Cheese': 2 Weeks if refrigerated from the date of purchase]
+['Cream': 3 - 4 Days if refrigerated from the date of purchase. 4 Months if frozen from the date of purchase]
+['Cream - heavy': 10 Days if refrigerated from the date of purchase. 3 - 4 Months if frozen from the date of purchase]
+['Cream - light': 1 Week if refrigerated from the date of purchase. 3 - 4 Months if frozen from the date of purchase]
+['Cream Liquor': 6 - 8 Months if in the pantry from the date of purchase]
+
+['Cream Pie': 3 - 4 Days if refrigerated after opening]
+['Cream Sauce': 6 - 12 Months if in the pantry from the date of purchase]
+['Dairy Filled Eclair': 2 - 3 Days if refrigerated after opening. 3 Months if frozen from the date of purchase]
+['Danish Pastries: 5 - 10 Days if in the pantry from the date of purchase. 14 Months if refrigerated after opening]
+['Diet Powder': 18 - 24 Months if in the pantry from the date of purchase. 1 - 3 Months if pantry stored after opening]
+['Diet Mix': 18 - 24 Months if in the pantry from the date of purchase. 1 - 3 Months if pantry stored after opening]
+['Dinners': 2 Days if refrigerated after opening]
+['Doughnuts': 1 - 2 Days if in the pantry from the date of purchase. 2 Days if refrigerated after opening]
+['Donuts': 1 - 2 Days if in the pantry from the date of purchase. 2 Days if refrigerated after opening]
+['Dry Gravy Mix': 2 Years if in the pantry from the date of purchase. 1 - 2 Days if refrigerated from the date of purchase]
+['Duck Fat': 30 Days if refrigerated from the date of purchase]
+['Farro': 3 Months if in the pantry from the date of purchase. 6 Months if frozen from the date of purchase]
+['Flavor Mix': 6 Months if in the pantry from the date of purchase]
+['Flour - white': 6 - 12 Months if in the pantry from the date of purchase. 6 - 8 Months if pantry stored after opening. 1 Year if refrigerated after opening]
+['Flour - whole wheat': 3 - 6 Months if in the pantry from the date of purchase. 6 - 8 Months if refrigerated after opening]
+['Formula': 1 Hour if pantry stored after opening. 1 Day if refrigerated after opening]
+['Frosting': 10 - 12 Months if in the pantry from the date of purchase. 2 - 3 Weeks if refrigerated after opening]
+
+['Fruit': 3 Days if refrigerated after opening]
+['Fruit Cake': 6 Months if in the pantry from the date of purchase. 12 Months if refrigerated after opening. 12 Months if frozen from the date of purchase]
+['Fruit Juice': 3 Weeks if in the pantry from the date of purchase. 7 - 12 Days if pantry stored after opening. 8 - 12 Days if refrigerated after opening]
+['Fruit Pies': 1 - 2 Days if in the pantry from the date of purchase. 1 Week if refrigerated after opening. 8 Months if frozen from the date of purchase]
+['Fruit Punch': 3 Weeks if in the pantry from the date of purchase. 7 - 12 Days if pantry stored after opening. 8 - 12 Days if refrigerated after opening]
+['Frying Oil': 1 Month if refrigerated from the date of purchase. 6 - 9 Months if frozen from the date of purchase]
+['Garam Masala': 1 Year if in the pantry from the date of purchase]
+['Garlic': 1 Month if in the pantry from the date of purchase. 3 - 14 Days if refrigerated from the date of purchase. 1 Month if frozen from the date of purchase]
+['Garlic - chopped': 8 - 12 Months if in the pantry from the date of purchase]
+['Gelatin - flavored': 10 - 12 Months if in the pantry from the date of purchase. 3 - 4 Months if pantry stored after opening]
+['Gelatin - unflavored': 3 Years if in the pantry from the date of purchase]
+['Gravy cans': 2 - 5 Years if in the pantry from the date of purchase. 1 - 2 Days if refrigerated after opening]
+['Gravy jars': 2 - 5 Years if in the pantry from the date of purchase. 1 - 2 Days if refrigerated after opening]
+['Hard Liquor': Indefinitely if in the pantry from the date of purchase]
+['Herbs - dried': 1 - 2 Years if in the pantry from the date of purchase. 1 - 2 Years if pantry stored after opening]
+
+
+
+
+
+['Herb Mix': 6 Months if in the pantry from the date of purchase]
+['Hoisin Sauce': 18 - 24 Months if in the pantry from the date of purchase. 3 - 6 Months if refrigerated after opening]
+['Honey': 2 Years if in the pantry from the date of purchase for freshness. Undefinitley if in pantry from date of purchase.]
+['Horseradish': 12 Months if refrigerated from the date of purchase. 3 - 4 Months if refrigerated after opening]
+['Hot Sauce': 6 Months if in the pantry from the date of purchase]
+
+
+
+
+['Icing': 10 - 12 Months if in the pantry from the date of purchase. 2 - 3 Weeks if refrigerated after opening]
+
+['Jam': 6 - 18 Months if in the pantry from the date of purchase. 6 - 12 Months if refrigerated after opening]
+
+['Jars': 2 - 3 Days if refrigerated after opening]
+['Jelly': 6 - 18 Months if in the pantry from the date of purchase. 6 - 12 Months if refrigerated after opening]
+
+['Juice Box': Package use-by date if in the pantry from the date of purchase. 8 - 12 Days if refrigerated after opening]
+['Ketchup': 1 Year if in the pantry from the date of purchase. 6 Months if refrigerated after opening]
+
+['Lemon Extract': 2 Years if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+['Lemon Juice': 12 - 18 Months if in the pantry from the date of purchase. 2 Months if refrigerated after opening]
+['Lemon Juice - fresh': 6 Days if refrigerated from the date of purchase. 12 Months if frozen from the date of purchase]
+['Lime Juice': 12 - 18 Months if in the pantry from the date of purchase. 2 Months if refrigerated after opening]
+['Liquid Concentrate': 2 Days if refrigerated after opening]
+
+['Mac': 1 - 2 Days if in the pantry from the date of purchase. 3 Months if frozen from the date of purchase]
+
+['Macaroons': 1 - 2 Days if in the pantry from the date of purchase. 3 Months if frozen from the date of purchase]
+
+['Marinade': 1 Year if in the pantry from the date of purchase. 6 Months if refrigerated after opening]
+
+['Mayonnaise': 3 - 6 Months if in the pantry from the date of purchase. 2 Months if refrigerated after opening]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+['Milk': 3 Months if frozen from the date of purchase]
+['Milk Solid': 6 - 12 Months if in the pantry from the date of purchase]
+['Millet': 1 Month if in the pantry from the date of purchase. 2 Months if frozen from the date of purchase]
+
+['Muffin - commercial': 3 - 7 Days if in the pantry from the date of purchase. 3 Months if frozen from the date of purchase]
+['Muffin mix': 9 Months if in the pantry from the date of purchase]
+
+
+
+['Muffins': 3 - 7 Days if in the pantry from the date of purchase. 7 - 10 Days if refrigerated after opening. 6 Months if frozen from the date of purchase]
+
+['Mustard': 1 - 2 Years if in the pantry from the date of purchase. 1 Year if refrigerated after opening]-++++++++++++++++++++++++++++++++++++++++++++++++++
+
+['Nectar': 12 - 18 Months if in the pantry from the date of purchase]
+['Nut Oil': 6 - 12 Months if in the pantry from the date of purchase. 3 - 8 Months if pantry stored after opening. 6 - 8 Months if refrigerated after opening]
+['Nutrition Supplement Drink': 2 - 5 Years if in the pantry from the date of purchase. 2 Days if refrigerated after opening]
+['Oats': 2 Months if in the pantry from the date of purchase. 4 Months if frozen from the date of purchase]
+['Oil': 6 - 12 Months if in the pantry from the date of purchase. 3 - 5 Months if pantry stored after opening. 4 Months if refrigerated after opening]
+['Olives': 12 - 18 Months if in the pantry from the date of purchase. 2 Weeks if refrigerated after opening]
+['Orange Juice': 7 - 10 Days if refrigerated after opening. 8 - 12 Months if frozen from the date of purchase]
+['Oyster Sauce': 18 - 24 Months if in the pantry from the date of purchase. 3 - 6 Months if refrigerated after opening]
+
+
+
+
+['Pancake Mix': 9 Months if in the pantry from the date of purchase]
+['Pesto': 6 Months if refrigerated from the date of purchase. 3 Days if refrigerated after opening. 1 Month if frozen from the date of purchase]
+['Pie Crust': Package use-by date if refrigerated from the date of purchase. 2 Months if frozen from the date of purchase]
+['Pies - mincemeat': 2 Hours if in the pantry from the date of purchase. 1 Week if refrigerated after opening. 8 Months if frozen from the date of purchase]
+['Pies - pecan': 2 Hours if in the pantry from the date of purchase. 3 - 4 Days if refrigerated after opening. 1 - 2 Months if frozen from the date of purchase]
+['Pies - pumpkin': 2 Hours if in the pantry from the date of purchase. 3 - 4 Days if refrigerated after opening. 1 - 2 Months if frozen from the date of purchase]
+['Pizza dough': Package use-by date if refrigerated from the date of purchase]
+['Pouches': 2 - 3 Days if refrigerated after opening]
+['Puff Pastry': 12 Months if frozen from the date of purchase]
+['Pure Vanilla Extract': 2 Years if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+
+['Quiche': 2 Hours if in the pantry from the date of purchase. 3 - 5 Days if refrigerated after opening. 2 - 3 Months if frozen from the date of purchase]
+
+
+
+
+
+
+
+
+
+
+
+['Ready To Feed Formula': 2 Days if refrigerated after opening]
+['Red Wine': 3 - 5 Years if in the pantry from the date of purchase. 1 - 3 Days if refrigerated after opening]
+['Rice Beverage': 7 - 10 Days if refrigerated after opening]
+
+['Rye': 3 Months if in the pantry from the date of purchase. 6 Months if frozen from the date of purchase]
+
+['Seasoning Blend': 1 - 2 Years if in the pantry from the date of purchase. 1 - 2 Years if pantry stored after opening]
+['Shortening': 1 - 2 Years if in the pantry from the date of purchase. 6 - 12 Months if pantry stored after opening]
+['Soda': 2 - 3 Days if refrigerated after opening]
+
+['Sorghum': 2 Months if in the pantry from the date of purchase. 4 Months if frozen from the date of purchase]
+['Soy': 7 - 10 Days if refrigerated after opening]
+
+['Spelt': 3 Months if in the pantry from the date of purchase. 6 Months if frozen from the date of purchase]
+['Spice - ground': 2 - 3 Years if in the pantry from the date of purchase. 2 - 3 Years if pantry stored after opening]
+['Spice - whole': 3 - 4 Years if in the pantry from the date of purchase. 3 - 4 Years if pantry stored after opening]
+['Stock': 7 Days if refrigerated from the date of purchase. 3 - 4 Days if refrigerated after opening. 2 - 3 Months if frozen from the date of purchase]
+['Sugar - brown': Indefinitely if in the pantry from the date of purchase. 18 - 24 Months if pantry stored after opening]
+['Sugar - confectioner': Indefinitely if in the pantry from the date of purchase. 18 - 24 Months if pantry stored after opening]
+['Sugar - granulated': Indefinitely if in the pantry from the date of purchase. 18 - 24 Months if pantry stored after opening]
+['Sugar Substitute': 2 Years if in the pantry from the date of purchase. Indefinitely if pantry stored after opening]
+['Tamarind Paste': 6 - 12 Months if in the pantry from the date of purchase. 6 Months if pantry stored after opening. 2 - 3 Months if refrigerated after opening]
+['Tapioca': 12 Months if in the pantry from the date of purchase. 12 Months if pantry stored after opening]
+['Tea bag': 18 - 36 Months if in the pantry from the date of purchase. 6 - 12 Months if pantry stored after opening]
+['Tea - instant': 2 - 3 Years if in the pantry from the date of purchase. 6 - 12 Months if pantry stored after opening]
+['Tea - loose': 2 Years if in the pantry from the date of purchase. 6 - 12 Months if pantry stored after opening]
+['Teff': 2 Months if in the pantry from the date of purchase. 4 Months if frozen from the date of purchase]
+['Vegetable Oil Spray': 2 Years if in the pantry from the date of purchase. 1 Year if pantry stored after opening]
+
+
+['Vegetables': 2 Days if refrigerated after opening]
+['Vegetable Juice': 1 Month if refrigerated from the date of purchase]
+['Water': Indefinitely if stored anywhere from the date of purchase]
+['White Wine': 1 - 2 Years if in the pantry from the date of purchase. 1 - 3 Days if refrigerated after opening]
+['Whole Wheat Flour': 12 Months if in the pantry from the date of purchase. 2 Years if refrigerated from the date of purchase. 2 Years if frozen from the date of purchase]
+
+
+['Yuzu fruit': 5 - 7 Days if refrigerated from the date of purchase. Indefinitely if frozen from the date of purchase]
+
+['Yuzu Juice': 4 - 6 Months if in the pantry from the date of purchase. 9 - 12 Months if refrigerated from the date of purchase. 3 - 4 Months if refrigerated after opening. 1 - 2 Years if frozen from the date of purchase]
+
+
+['Yeast': 2 Years if in the pantry from the date of purchase. 4 Months if refrigerated after opening. 6 Months if frozen from the date of purchase]

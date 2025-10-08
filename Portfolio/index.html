@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width">
+        <title>Portfolio</title>
+        <link href="style.css" rel="stylesheet" type="text/css" />
+    </head>
+    <body>
+        <div class="headbox">
+            <div class="info">
+                <div class="headimg">
+                    <img src="john doe.png">
+                </div>
+                <div class="head">
+                    <div class="headtext">
+                        <div class="headtext1">
+                            <h1>Tasha Holley</h1>
+                        </div>
+                        <div class="headtext2">
+                            <h3>Software Engineer</h3>
+                        </div>
+                    </div>
+                    <div class="headtext3">
+                        <h3>I am a college freshman starting at RIT this year. I have 2 years of
+experience in coding in HTML, CSS, and JS and 3 years of experience coding in Python and Java. I am excited to get to know you!</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="contacts">
+                <div class="contactscase">
+                    <div class="contactimg"><img src="call.png"></div>
+                    <div class="contacttext">(405) 500-4102</div>
+                </div>
+                <div class="contactscase">
+                    <div class="contactimg"><img src="mail.svg"></div>
+                    <div class="contacttext">Latasha.s.holley@gmail.com
+</div>
+                </div>
+                <div class="contactscase">
+                    <div class="contactimg"><img src="location.png"></div>
+                    <div class="contacttext">Ellingson Dorm</div>
+                </div>
+                <a href="https://github.com/Tasha-Holley">
+                    <div class="contactscase">
+                        <div class="contactimg"><img src="web.png"></div>
+                        <div class="contacttext">Github</div>
+                    </div>
+                </a>
+                
+            </div>
+        </div>
+        <div class="bodybox">
+            <div class="tab">
+                <button class="tablinks active" onclick="openTab(event, 'Resume')">Resume</button>
+                <button class="tablinks" onclick="openTab(event, 'Projects')">Projects</button>
+                <button class="tablinks" onclick="openTab(event, 'WIPs')">WIPs</button>
+            </div>
+            <div class="bodytext">
+                <div id="Resume" class="tabcontent" style="display: block;">
+                    <embed src="Resume.pdf" type="application/pdf" width="100%" height="600px" frameborder="0"></embed>
+                </div>
+                <div id="Projects" class="tabcontent">
+                    <h3>Projects</h3>
+                    <p>These are some of the projects that I have finished</p>
+                    <iframe src="Projects/projects.html" width="100%" height="600px" frameborder="0"></iframe>
+                </div>
+                <div id="WIPs" class="tabcontent">
+                    <h3>WIPs</h3>
+                    <p>Here are some projects I am still working on.</p>
+                    <small>Usually I'd have these linked, but most aren't added to Github yet.</small>
+                    <iframe src="WIPS/wips.html" width="100%" height="600px" frameborder="0"></iframe>
+                </div>
+            </div>
+            <script src="script.js"></script>
+        </div>
+    </body>
+</html>

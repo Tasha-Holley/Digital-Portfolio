@@ -1,0 +1,492 @@
+@font-face {
+    font-family: 'Mounchera';
+    src: url('/static/fonts/mounchera-font/MouncheraDemo-Yz6OO.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Lovalina';
+    src: url('/static/fonts/lovalina-font/LovalinafreeRegular-MVDEn.otf') format('opentype');
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #14110F;
+    color: #F3F3F4;
+    font-family: 'Lovalina', Arial, sans-serif;
+}
+
+h1.main-title {
+    font-family: 'Mounchera', Arial, sans-serif;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-align: center;
+    width: 100%;
+}
+
+:root {
+  --bg-dark: #14110F;
+  --text-light: #F3F3F4;
+  --text-dark: #14110F;
+  --btn-gray: #7E7F83;
+  --btn-hover: #34312D;
+  --expired-hover: #191d26;
+  --card-border: #F3F3F4;
+  --accent-green: #235347;
+  --accent-red: #f44336;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+
+.row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.column {
+    flex: 1;
+    min-width: 0;
+}
+
+.card {
+    background: var(--bg-dark);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.card:hover {
+    box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+}
+
+.card.expired:hover {
+    background-color: var(--expired-hover);
+}
+
+.card a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: bold;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+button {
+    background-color: var(--btn-gray);
+    color: var(--text-light);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+button:hover {
+    background-color: var(--btn-hover);
+}
+
+.delete-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+}
+
+.delete-icon {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.delete-btn:hover {
+    opacity: 0.8;
+}
+
+.delete-action-btn {
+    background: var(--btn-hover);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 0 10px 20px 0;
+    border: none;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.delete-action-btn:hover {
+    background: var(--bg-dark);
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: var(--btn-gray);
+    color: var(--text-light);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.cancel-btn:hover {
+    background: var(--btn-hover);
+}
+
+.category-section {
+    margin-bottom: 30px;
+}
+
+.category-title {
+    background-color: var(--text-light);
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.category-title a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.back-button {
+    display: inline-block;
+    padding: 10px;
+    background: none;
+    border: none;
+    margin-bottom: 20px;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.back-button:hover {
+    opacity: 0.8;
+}
+
+.card-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.sort-options {
+    margin: 20px 0;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.left-buttons, .right-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.scan-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+#barcodeForm {
+    display: flex;
+    gap: 10px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+#barcodeForm input {
+    padding: 8px;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+#barcodeForm button {
+    background: var(--accent-green);
+    color: var(--text-light);
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+#barcodeForm button:hover {
+    background: #235347;
+}
+
+.sort-options select {
+    margin-left: 10px;
+    padding: 5px;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.search-container {
+    position: relative;
+    width: 200px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.search-input {
+    width: 100%;
+    padding: 5px 30px 5px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.search-icon, .settings-icon, .add-icon, .profile-icon, .logout-icon {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.search-icon {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.settings-btn, .custom-product-btn, .profile-btn, .logout-btn {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.settings-btn:hover, .custom-product-btn:hover, .profile-btn:hover, .logout-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--bg-dark);
+    border: 1px solid var(--card-border);
+    border-radius: 5px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.search-result-item {
+    padding: 8px 10px;
+    cursor: pointer;
+    color: var(--text-light);
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.search-result-item:hover {
+    background: var(--btn-hover);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.modal-content {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid var(--card-border);
+    width: 80%;
+    max-width: 500px;
+    border-radius: 8px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.close {
+    color: var(--text-light);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.settings-group {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: var(--btn-hover);
+    border-radius: 4px;
+    color: var(--text-light);
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.settings-description {
+    color: var(--text-light);
+    font-size: 0.9em;
+    margin-top: 5px;
+    margin-left: 22px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.save-btn {
+    padding: 8px 16px;
+    background-color: var(--accent-green);
+    color: var(--text-light);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.save-btn:hover {
+    background-color: #235347;
+}
+
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.profile-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.profile-header {
+    margin-bottom: 30px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    cursor: pointer;
+    object-fit: cover;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background:var(--btn-hover);
+    cursor: pointer;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.tab-btn.active {
+    background: #235347;
+    color: white;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.tab-content {
+    display: none;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.tab-content.active {
+    display: block;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.stat-box {
+    padding: 20px;
+    text-align: center;
+    background: var(--btn-hover);
+    border-radius: 8px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.chart-container {
+    margin-top: 30px;
+    height: 400px;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}
+
+.profile-btn, .logout-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Lovalina', Arial, sans-serif; /* Added font family */
+}

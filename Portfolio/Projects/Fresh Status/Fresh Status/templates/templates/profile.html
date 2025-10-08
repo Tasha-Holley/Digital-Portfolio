@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="profile-container">
+        <a href="/" class="back-button"><img src="/static/images/back.svg" alt="Back" class="back-icon"></a>
+        <div class="profile-header">
+            <div class="profile-top">
+                <form id="profilePicForm">
+                    <img src="/static/images/profile.svg" alt="Profile Picture" class="profile-pic" onclick="document.getElementById('newProfilePic').click()">
+                    <input type="file" id="newProfilePic" style="display: none" onchange="uploadProfilePic()">
+                </form>
+                <h1>{{ username }}'s Profile</h1>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('info')">User Info</button>
+            <button class="tab-btn" onclick="showTab('stats')">Statistics</button>
+        </div>
+
+        <div id="info" class="tab-content active">
+            <p>Member since: {{ join_date }}</p>
+        </div>
+
+        <div id="stats" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>Total Products Scanned</h3>
+                    <p>{{ stats.total_scanned }}</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Active Products</h3>
+                    <p>{{ stats.active_products }}</p>
+                </div>
+                <div class="stat-box">
+                    <h3>Expiring Within Week</h3>
+                    <p>{{ stats.expiring_soon }}</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function uploadProfilePic() {
+            const file = document.getElementById('newProfilePic').files[0];
+            const formData = new FormData();
+            formData.append('profile_pic', file);
+
+            fetch('/update_profile_pic', {
+                method: 'POST',
+                body: formData
+            }).then(() => window.location.reload());
+        }
+
+        // Initialize category chart
+        const ctx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: {{ categories|tojson }},
+                datasets: [{
+                    label: 'Products per Category',
+                    data: {{ category_counts|tojson }},
+                    backgroundColor: {{ categories|tojson }}.map(category => {
+                        switch(category) {
+                            case 'Fruits': return '#ff4444';
+                            case 'Meat': return '#4a2f24';
+                            case 'Dairy': return '#ffffff';
+                            case 'Grains': return '#d2b48c';
+                            case 'Bakery': return '#654321';
+                            case 'Vegetables': return '#4CAF50';
+                            case 'Snacks': return '#2196F3';
+                            case 'Seasoning': return '#000000';
+                            case 'Beverages': return '#800080';
+                            default: return '#808080';
+                        }
+                    })
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

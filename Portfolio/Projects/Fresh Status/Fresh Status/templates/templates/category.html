@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category }} Products</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+    <h1>{{ category }} Products</h1>
+    <a href="/" class="back-button"><img src="/static/images/back.svg" alt="Back" class="back-icon"></a>
+    
+    <div class="card-container">
+        {% for row in card_rows %}
+        <div class="row">
+            {% for card_html in row %}
+            <div class="column">
+                {{ card_html|safe }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        function deleteProduct(upcCode) {
+            fetch(`/delete/${upcCode}`, { method: 'GET' })
+                .then(() => window.location.reload());
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Name</title>
+</head>
+<body>
+    <div>
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="displayGreeting()">Submit</button>
+    </div>
+    <script>
+        function displayGreeting() {
+            const name = document.getElementById('nameInput').value;
+            const greetingElement = document.createElement('p');
+            greetingElement.textContent = `Hello, ${name}`;
+            document.body.appendChild(greetingElement);
+        }
+    </script>
+</body>
+</html>

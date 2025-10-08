@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+    <link rel="stylesheet" type="text/css" href="/static/style.css">
+</head>
+<body>
+    <h1 class="main-title">Fresh Status</h1>
+    <div class="sort-options">
+        <div class="left-buttons">
+            <button id="settingsButton" class="settings-btn" onclick="openSettingsModal()">
+                <img src="/static/images/setting.svg" alt="Settings" class="settings-icon">
+            </button>
+            <a href="/profile" class="profile-btn">
+                <img src="/static/images/profile.svg" alt="Profile" class="profile-icon">
+            </a>
+            <a href="/logout" class="logout-btn">
+                <img src="/static/images/log_out.svg" alt="Logout" class="logout-icon">
+            </a>
+        </div>
+        <div class="right-buttons">
+            <label>Sort by:</label>
+            <select id="sortSelect" onchange="changeSorting()">
+                <option value="category" {% if not sort_by or sort_by == 'category' %}selected{% endif %}>Category</option>
+                <option value="expiration_asc" {% if sort_by == 'expiration_asc' %}selected{% endif %}>Expiring Soon</option>
+                <option value="expiration_desc" {% if sort_by == 'expiration_desc' %}selected{% endif %}>Expiring Last</option>
+                <option value="alphabetical" {% if sort_by == 'alphabetical' %}selected{% endif %}>Alphabetical</option>
+            </select>
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search products...">
+                <img src="/static/images/search.svg" alt="Search" class="search-icon" onclick="showSearchResults()">
+                <div id="searchResults" class="search-results" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scan-section">
+        <form method="POST" action="/scan" id="barcodeForm">
+            <input type="text" name="barcode" id="barcode" placeholder="Enter barcode" autofocus>
+            <button type="submit">Scan</button>
+        </form>
+        <button onclick="openCustomProductModal()" class="custom-product-btn">
+            <img src="/static/images/add.svg" alt="Add Custom Product" class="add-icon">
+        </button>
+    </div>
+
+    <!-- Custom Product Modal -->
+    <div id="customProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCustomProductModal()">&times;</span>
+            <h2>Add Custom Product</h2>
+            <form id="customProductForm" method="POST" action="/add_custom_product">
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text" id="productName" name="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="Leftover">Leftover</option>
+                        <option value="Seasoning">Seasoning</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Beverages">Beverages</option>
+                        <option value="Dairy">Dairy</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Meat">Meat</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="storageDate">Storage Date *</label>
+                    <input type="date" id="storageDate" name="storageDate" required>
+                </div>
+                <button type="submit" class="save-btn">Add Product</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSettingsModal()">&times;</span>
+            <h2>Settings</h2>
+            <div class="settings-group">
+                <label for="autoDeleteExpired">
+                    <input type="checkbox" id="autoDeleteExpired" name="autoDeleteExpired"> 
+                    Auto-delete products 1 week past expiration date
+                </label>
+                <p class="settings-description">When enabled, products that are expired for more than a week will be automatically removed from your inventory.</p>
+            </div>
+            <div class="settings-group">
+                <label for="autoAddDuplicates">
+                    <input type="checkbox" id="autoAddDuplicates" name="autoAddDuplicates">
+                    Auto-add duplicate products
+                </label>
+                <p class="settings-description">When enabled, duplicate products will be added automatically without confirmation.</p>
+            </div>
+            <div class="button-group">
+                <button onclick="saveSettings()" class="save-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Focus on the input field when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('barcode').focus();
+        });
+        
+        // Handle keyboard input anywhere on the page
+        document.addEventListener('keypress', function(e) {
+            if (!document.activeElement.matches('input, textarea')) {
+                const barcodeInput = document.getElementById('barcode');
+                barcodeInput.focus();
+                barcodeInput.value += e.key;
+            }
+        });
+    </script>
+    
+    <h2> Current Products: </h2>
+    <div class="delete-buttons">
+        <button onclick="deleteAllProducts()" class="delete-action-btn">Delete All Products</button>
+        <button onclick="openCategoryDeleteModal()" class="delete-action-btn">Delete Category Products</button>
+        <button onclick="deleteExpiredProducts()" class="delete-action-btn">Delete Expired Products</button>
+    </div>
+
+    <!-- Category Delete Modal -->
+    <div id="categoryDeleteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCategoryDeleteModal()">&times;</span>
+            <h2>Delete Products by Category</h2>
+            <select id="categoryToDelete">
+                <option value="Seasoning">Seasoning</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Vegetables">Vegetables</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Grains">Grains</option>
+                <option value="Meat">Meat</option>
+                <option value="Bakery">Bakery</option>
+                <option value="Other">Other</option>
+            </select>
+            <div class="modal-buttons">
+                <button onclick="closeCategoryDeleteModal()" class="cancel-btn">Cancel</button>
+                <button onclick="deleteCategoryProducts()" class="delete-action-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="categories-container">
+        {% if sort_by in ['alphabetical', 'expiration_asc', 'expiration_desc'] %}
+            <div class="sorted-products">
+                {% for product in sorted_products %}
+                    {{ generate_card(product)|safe }}
+                {% endfor %}
+            </div>
+        {% else %}
+            {% for category, rows in categories.items() %}
+        <div class="category-section">
+            <h2 class="category-title">
+                <a href="/category/{{ category }}">{{ category }}</a>
+            </h2>
+            <div class="card-container">
+                {% for row in rows %}
+                <div class="row">
+                    {% for card_html in row %}
+                    <div class="column">
+                        {{ card_html|safe }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    {% endif %}
+    </div>
+    <script>
+        function showSearchResults() {
+            window.location.href = '/search?q=' + encodeURIComponent(document.getElementById('searchInput').value);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const query = this.value;
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (query.length < 2) {
+                resultsDiv.style.display = 'none';
+                return;
+            }
+            
+            fetch(`/search_suggestions?q=${encodeURIComponent(query)}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        resultsDiv.innerHTML = data.map(product => 
+                            `<div class="search-result-item" onclick="window.location.href='/productUPC/${product.barcode}'">
+                                ${product.name}: ${product.category}
+                            </div>`
+                        ).join('');
+                        resultsDiv.style.display = 'block';
+                    } else {
+                        resultsDiv.style.display = 'none';
+                    }
+                });
+        });
+
+        document.addEventListener('click', function(e) {
+            const searchResults = document.getElementById('searchResults');
+            const searchInput = document.getElementById('searchInput');
+            
+            if (!searchResults.contains(e.target) && !searchInput.contains(e.target)) {
+                searchResults.style.display = 'none';
+            }
+        });
+
+        function openCustomProductModal() {
+            document.getElementById('customProductModal').style.display = 'block';
+        }
+
+        function closeCustomProductModal() {
+            document.getElementById('customProductModal').style.display = 'none';
+        }
+
+        function deleteProductAndImage(upcCode) {
+            fetch(`/delete/${upcCode}`, { method: 'GET' })
+                .then(() => {
+                    // Try to delete the product image
+                    fetch(`/delete_image/${upcCode}`, { method: 'GET' })
+                        .then(() => window.location.reload());
+                });
+        }
+        
+        function deleteAllProducts() {
+            if (confirm('Are you sure you want to delete all products?')) {
+                fetch('/delete_all', { method: 'GET' })
+                    .then(() => window.location.reload());
+            }
+        }
+        
+        function openSettingsModal() {
+            document.getElementById('settingsModal').style.display = 'block';
+            // Load saved settings
+            fetch('/get_settings')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('autoDeleteExpired').checked = data.auto_delete_expired;
+            document.getElementById('autoAddDuplicates').checked = data.auto_add_duplicates;
+                })
+                .catch(error => console.error('Error loading settings:', error));
+        }
+        
+        function closeSettingsModal() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+        
+        function saveSettings() {
+            const autoDeleteExpired = document.getElementById('autoDeleteExpired').checked;
+            fetch('/save_settings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    auto_delete_expired: autoDeleteExpired
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert('Settings saved successfully!');
+                closeSettingsModal();
+            })
+            .catch(error => {
+                console.error('Error saving settings:', error);
+                alert('Failed to save settings. Please try again.');
+            });
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('settingsModal')) {
+                closeSettingsModal();
+            }
+        }
+        
+        function changeSorting() {
+            const sort = document.getElementById('sortSelect').value;
+            window.location.href = `/?sort=${sort}`;
+        }
+    function openCategoryDeleteModal() {
+            document.getElementById('categoryDeleteModal').style.display = 'block';
+        }
+
+        function closeCategoryDeleteModal() {
+            document.getElementById('categoryDeleteModal').style.display = 'none';
+        }
+
+        function deleteCategoryProducts() {
+            const category = document.getElementById('categoryToDelete').value;
+            if (confirm(`Are you sure you want to delete all products in ${category}?`)) {
+                fetch(`/delete_category/${category}`, { method: 'GET' })
+                    .then(() => window.location.reload());
+            }
+            closeCategoryDeleteModal();
+        }
+
+        function deleteExpiredProducts() {
+            if (confirm('Are you sure you want to delete all expired products?')) {
+                fetch('/delete_expired', { method: 'GET' })
+                    .then(() => window.location.reload());
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('categoryDeleteModal')) {
+                closeCategoryDeleteModal();
+            }
+        }
+    </script>
+</body>
+</html>
